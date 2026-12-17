@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import io
+import base64
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -35,7 +36,7 @@ header[data-testid="stHeader"] {
 /* ---------- Header ---------- */
 
 .header-box {
-    background: linear-gradient(110deg, #087443, #168956);
+    background: linear-gradient(110deg, #047ab5, #aaedfa);
     padding: 26px 40px;
     border-radius: 17px;
     color: white;
@@ -67,7 +68,7 @@ header[data-testid="stHeader"] {
 }
 
 .header-subtitle {
-    color: #e4f5eb;
+    color: black;
     font-size: 17px;
     margin-top: 4px;
 }
@@ -75,9 +76,9 @@ header[data-testid="stHeader"] {
 .header-icon svg {
     display: block;
 }
-
+/* for Fast, simple, reliable*/
 .header-badge {
-    background: #35ad7b;
+    background: #02acd1;
     color: white;
     padding: 12px 20px;
     border-radius: 30px;
@@ -108,7 +109,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 
 .step-number {
-    background: #168956;
+    background: #088bcc;
     color: white;
     min-width: 42px;
     width: 42px;
@@ -124,7 +125,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 .step-title {
     font-size: 21px;
     font-weight: 700;
-    color: #172033;
+    color: #045080;
     line-height: 1.25;
 }
 
@@ -137,7 +138,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 /* ---------- File uploader (one-line field + Browse button) ---------- */
 
 div[data-testid="stFileUploader"] section {
-    border: 1px solid #d5ded9;
+    border: 1px solid #045080;
     border-radius: 10px;
     background: #f1f5f4;
     padding: 8px 10px 8px 16px;
@@ -150,17 +151,17 @@ div[data-testid="stFileUploaderDropzoneInstructions"] svg {
 }
 
 div[data-testid="stFileUploaderDropzoneInstructions"] span {
-    color: #5d6878;
+    color: #045080;
     font-size: 15px;
 }
 
 div[data-testid="stFileUploaderDropzoneInstructions"] small {
-    color: #8a94a3;
+    color: #045080;
 }
 
 div[data-testid="stFileUploader"] button {
-    border: 1px solid #168956;
-    color: #087443;
+    border: 1px solid #045080;
+    color: #0797f2;
     border-radius: 10px;
     background: white;
     font-weight: 600;
@@ -169,9 +170,9 @@ div[data-testid="stFileUploader"] button {
 }
 
 div[data-testid="stFileUploader"] button:hover {
-    border-color: #087443;
-    background: #f0faf5;
-    color: #087443;
+    border-color: black;
+    background: #addfff;
+    color: #027fcf;
 }
 
 /* ---------- Inputs ---------- */
@@ -197,7 +198,7 @@ div[data-testid="stAlert"] {
 /* ---------- Run button ---------- */
 
 div.stButton > button {
-    background: #168956;
+    background: #03588f;
     color: white;
     border: none;
     border-radius: 35px;
@@ -206,20 +207,20 @@ div.stButton > button {
     padding: 13px 35px;
     min-height: 60px;
     transition: 0.2s;
-    box-shadow: 0 4px 12px rgba(22, 137, 86, 0.25);
+    box-shadow: 0 8px 12px rgba(6, 72, 117, 0.97);
 }
 
 div.stButton > button:hover {
-    background: #087443;
-    color: white;
+    background: #82cfff;
+    color: black;
     border: none;
 }
 
 /* ---------- Status bar ---------- */
 
 .status-bar {
-    background: #e4f5ec;
-    color: #087443;
+    background: #a4d1ed;
+    color: #075b8f;
     border-radius: 10px;
     padding: 16px 22px;
     font-size: 16px;
@@ -255,7 +256,7 @@ div.stButton > button:hover {
 }
 
 .footer-item + .footer-item {
-    border-left: 1px solid #dfe5e1;
+    border-left: 1px solid #c3dce3;
 }
 
 @media (max-width: 700px) {
@@ -316,14 +317,23 @@ def show_status(message):
     st.markdown(
         f'''
         <div class="status-bar">
-            <svg width="30" height="30" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="12" fill="#168956"/>
-                <path d="M7 12.5l3.2 3.2L17 9"
-                      stroke="white" stroke-width="2.4" fill="none"
-                      stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>{message}</span>
-        </div>
+    <svg width="30" height="30" viewBox="0 0 24 24">
+        <defs>
+            <linearGradient id="checkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#D9EEFF"/>
+            </linearGradient>
+        </defs>
+        <circle cx="12" cy="12" r="12" fill="url(#checkGradient)"/>
+        <path d="M7 12.5l3.2 3.2L17 9"
+              stroke="#0756A3"
+              stroke-width="2.4"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+    </svg>
+    <span>{message}</span>
+</div>
         ''',
         unsafe_allow_html=True
     )
@@ -332,24 +342,15 @@ def show_status(message):
 # ==========================================
 # HEADER
 # ==========================================
+with open("logo.webp", "rb") as logo_file:
+    logo_base64 = base64.b64encode(logo_file.read()).decode()
 
-st.markdown("""
+st.markdown(f"""
 <div class="header-box">
     <div class="header-left">
         <div class="header-icon">
-            <svg width="86" height="86" viewBox="0 0 86 86" fill="none">
-                <rect x="6" y="8" width="44" height="58" rx="5"
-                      stroke="white" stroke-width="3.5"/>
-                <text x="14" y="49" font-size="30" font-weight="800"
-                      fill="white" font-family="Arial">X</text>
-                <rect x="52" y="12" width="26" height="4" rx="2" fill="white"/>
-                <rect x="52" y="22" width="26" height="4" rx="2" fill="white"/>
-                <rect x="52" y="32" width="26" height="4" rx="2" fill="white"/>
-                <circle cx="56" cy="54" r="14" fill="#0f7c4d"
-                        stroke="white" stroke-width="3.5"/>
-                <line x1="66" y1="64" x2="77" y2="75"
-                      stroke="white" stroke-width="4.5" stroke-linecap="round"/>
-            </svg>
+            <img src="data:image/webp;base64,{logo_base64}"
+                 style="width: 86px; height: 86px; object-fit: contain;">
         </div>
         <div class="header-divider">
             <h1 class="header-title">Excel Lookup Assistant</h1>
@@ -914,5 +915,3 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
-
-st.caption("Excel Lookup Assistant | Version 2.1")

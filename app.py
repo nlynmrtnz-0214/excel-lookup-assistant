@@ -618,10 +618,10 @@ if "duplicate_file" in st.session_state:
 # ==========================================
 # FOOTER
 # ==========================================
-st.markdown("""
-<div class="footer-wrap">
-    <div class="footer-item">⚡ &nbsp; Quick Results</div>
-    <div class="footer-item">🛡️ &nbsp; Data Safe &amp; Secure</div>
-    <div class="footer-item">📈 &nbsp; Export Your Results</div>
-</div>
-""", unsafe_allow_html=True)
+#st.markdown("""
+#<div class="footer-wrap">
+#    <div class="footer-item">⚡ &nbsp; Quick Results</div>
+#    <div class="footer-item">🛡️ &nbsp; Data Safe &amp; Secure</div>
+#    <div class="footer-item">📈 &nbsp; Export Your Results</div>
+#</div>
+#""", unsafe_allow_html=True)

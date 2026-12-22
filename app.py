@@ -399,7 +399,7 @@ st.markdown(f"""
             <h1 class="header-title">Spreadsheet Lookup Assistant</h1>
             <div class="header-subtitle">Find duplicate bill descriptions across worksheets in one workbook</div>
         </div>
-    
+        
 """, unsafe_allow_html=True)
 
 
